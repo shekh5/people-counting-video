@@ -176,7 +176,7 @@ def run(video, params, out_dir, gt_masks=None, n_grids=6, write_video=True):
         if i in grid_at:
             img = grid([frame, stages["raw"], stages["no_shadow"], stages["opened"], stages["closed"], overlay],
                        ["(a) input", "(b) raw BG-sub (grey=shadow)", "(c) shadows removed",
-                        "(d) opening", "(e) closing + dilation", "(f) final boxes (area filter)"])
+                        "(d) opening", "(e) closing (+ dilation if set)", "(f) final boxes (area filter)"])
             cv2.imwrite(os.path.join(out_dir, f"stages_frame{i:05d}.png"), img)
 
         if gt is not None and i in gt:

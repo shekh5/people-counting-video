@@ -4,8 +4,9 @@ Plays the video with the counting line drawn on it. You press a key at the
 frame where a person's body centre crosses the line.
 
 Keys:
-  space   pause / play          d   mark crossing "in"  (downwards for default line)
-  .  ,    step 1 frame fwd/back u   mark crossing "out" (upwards)
+  space   pause / play          d   mark crossing "in"
+  .  ,    step 1 frame fwd/back u   mark crossing "out"
+  (direction names for your line are shown on screen, from params line.names)
   ]  [    jump 25 frames        z   undo last mark
   + -     faster / slower       q   save and quit
 
@@ -24,6 +25,7 @@ from common import line_pixels, load_params, open_video, put_label, resize_frame
 
 
 def main(video, out, params):
+    """Arguments: video path, output CSV, params file (line position is read from it)."""
     p = load_params(params)
     cap, fps, n = open_video(video)
     marks = []
@@ -50,7 +52,9 @@ def main(video, out, params):
         near = [f"{fr}:{d}" for fr, d in marks if abs(fr - i) <= 12]
         if near:
             put_label(frame, "marked here: " + " ".join(near), (8, 36), color=(0, 255, 0))
-        put_label(frame, "d=in u=out z=undo space=play ,/. step [/] jump q=save", (8, h - 28), scale=0.45)
+        nm = p["line"].get("names", {"in": "in", "out": "out"})
+        put_label(frame, f"d=in({nm['in']}) u=out({nm['out']}) z=undo space=play ,/. step [/] jump q=save",
+                  (8, h - 28), scale=0.45)
         cv2.imshow("annotate", frame)
         k = cv2.waitKey(delay if playing else 0) & 0xFF
         if k == ord("q"):

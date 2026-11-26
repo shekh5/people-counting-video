@@ -11,7 +11,8 @@ Count people (or vehicles) crossing a virtual line in a fixed-camera video, usin
 ## 2. Dataset and preprocessing
 **Synthetic test video** (`src/make_synthetic.py`): 640×360, 25 fps, 750 frames (30 s), 20 true crossings (11 down/"in", 9 up/"out"), exact per-pixel masks every 5th frame (138 masks). Contains sensor noise, lighting drift, a swaying "tree", cast shadows, two people walking side by side, one person stopping for 6 s, and two people walking parallel to the line (must not count). Used for development and for Task 1 pixel metrics, which a real video cannot give.
 
-**Real video [TODO real video]:** name, source + citation, resolution, fps, length, scene. Ground truth: annotated by hand with `src/annotate.py` (key press at the frame each person's body centre crosses the line). State who annotated and how many crossings.
+**Real video:** `vtest.avi`, OpenCV sample data (github.com/opencv/opencv, `samples/data/vtest.avi`). 768×576, 10 fps, 795 frames (79.5 s). Fixed elevated camera over a footpath crossing a lawn; pedestrians walk mostly left↔right, alone and in pairs; people are present from frame 0 (so the median bootstrap matters). Counting line: vertical at 40 % of the width, left of the lamp post (`params_vtest.json`); "in" = moving right, "out" = moving left.
+Ground truth **[TODO]**: annotate with `src/annotate.py` (key press at the frame each person's body centre crosses the line). State who annotated and how many crossings.
 
 **Preprocessing:** optional resize (`resize_width`), 5×5 Gaussian blur (suppresses sensor noise), and a *median bootstrap*: the pixel-wise median of 60 frames spread across the video is fed to the background model first, so people present at frame 0 do not become "ghosts".
 
@@ -73,7 +74,10 @@ All errors are under-counts; no false counts. Figure: `outputs/synthetic/eval/cu
 
 Full table: `outputs/synthetic/sweep/sweep_table.md`. Caution: these settings were compared on the same video they are scored on, so the best one is optimistic; confirm on the real video.
 
-**[TODO real video]** paste `outputs/<video>/eval/evaluation_table.md` and `sweep/sweep_table.md`, plus 2–3 stage grids and counting frames.
+### Real video (vtest.avi) — before ground truth
+Measured: the pipeline counts **11 in (right) and 16 out (left)**, runs at ~219 frames/s on a laptop, and finds 5.0 blobs per frame on average. Stage grids: `outputs/vtest/task1/stages_frame*.png` (shadow removal clearly visible in panel b→c). Counting video: `outputs/vtest/task2/task2_counting.mp4`.
+Whether 27 is right is **not known yet** — it needs the manual ground truth.
+**[TODO]** after annotating, run `./run_all.sh data/vtest/vtest.avi data/vtest/vtest_gt.csv params_vtest.json` and paste `outputs/vtest/eval/evaluation_table.md` and `outputs/vtest/sweep/sweep_table.md` here.
 
 ## 6. Failure cases, limitations, improvements
 Observed on the synthetic video (frames from `task2_counting.mp4`):
@@ -85,7 +89,7 @@ Observed on the synthetic video (frames from `task2_counting.mp4`):
 - Limitations: nearest-centroid tracking swaps IDs in crowds; one line gives no information about occlusion; parameters depend on camera height and resolution.
 - Improvements: Kalman filter + Hungarian matching; counting zone instead of a line; watershed or distance-transform splitting of merged blobs; a learned person detector (e.g. HOG+SVM or a CNN) for crowded scenes.
 
-**[TODO real video]** add failure cases seen on the real video with frame numbers.
+Seen on the real video (from `task2_counting.mp4`, to be confirmed against ground truth): pairs walking together form one box (e.g. frame 100, track #8; frame 500, track #32); a person crossing in front of the lamp post can split into two blobs. **[TODO]** add confirmed cases with frame numbers.
 
 ## 7. Conclusion and references
 **[TODO]** 3–4 sentences: final count error and F1 on the real video, the main failure mode, the most useful improvement.
@@ -95,4 +99,4 @@ References:
 2. Z. Zivkovic, F. van der Heijden, "Efficient adaptive density estimation per image pixel for the task of background subtraction," Pattern Recognition Letters, 2006. (KNN)
 3. OpenCV, https://opencv.org — `createBackgroundSubtractorMOG2/KNN`, morphology, contours.
 4. NumPy, Matplotlib.
-5. **[TODO]** your real dataset.
+5. OpenCV sample video `vtest.avi`, https://github.com/opencv/opencv/blob/4.x/samples/data/vtest.avi

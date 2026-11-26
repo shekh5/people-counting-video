@@ -1,0 +1,28 @@
+{
+  "video": "../data/vtest/vtest.avi",
+  "frames": 795,
+  "fps": 10.0,
+  "count_in": 11,
+  "count_out": 16,
+  "line": {
+    "p1": [
+      0.4,
+      1.0
+    ],
+    "p2": [
+      0.4,
+      0.0
+    ],
+    "hysteresis_px": 4,
+    "names": {
+      "in": "right",
+      "out": "left"
+    }
+  },
+  "tracking": {
+    "max_dist": 60,
+    "max_missed": 10,
+    "min_hits": 3,
+    "area_split": false
+  }
+}

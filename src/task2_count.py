@@ -7,6 +7,7 @@ Steps per frame:
 
 Direction names: with the line drawn from p1 to p2, "in" = moving to the right-hand
 side of p1->p2. For the default left-to-right horizontal line, "in" = moving DOWN.
+Readable names for each direction go in params.json -> line.names.
 
 Usage:
   python src/task2_count.py --video data/x.mp4 --out outputs/x/task2
@@ -105,7 +106,8 @@ class LineCounter:
         return events
 
 
-def draw(frame, tracks, counter, i):
+def draw(frame, tracks, counter, i, names=None):
+    names = names or {"in": "in", "out": "out"}
     out = frame.copy()
     cv2.line(out, counter.a, counter.b, (0, 255, 255), 2)
     for tid, t in tracks.items():
@@ -115,7 +117,7 @@ def draw(frame, tracks, counter, i):
         cv2.rectangle(out, (b["x"], b["y"]), (b["x"] + b["w"], b["y"] + b["h"]), (0, 255, 0), 2)
         cv2.polylines(out, [np.array(t["trail"][-30:], np.int32)], False, (255, 128, 0), 2)
         put_label(out, f"#{tid}", (b["x"], max(b["y"] - 20, 0)), scale=0.45)
-    put_label(out, f"frame {i}   IN(down) {counter.counts['in']}   OUT(up) {counter.counts['out']}",
+    put_label(out, f"frame {i}   IN ({names['in']}) {counter.counts['in']}   OUT ({names['out']}) {counter.counts['out']}",
               scale=0.6, color=(0, 255, 255))
     return out
 
@@ -142,7 +144,7 @@ def run_counting(video, p, out_dir=None, write_video=True):
             events.append(e)
         cum.append((i, counter.counts["in"], counter.counts["out"]))
         if writer:
-            writer.write(draw(frame, tracks, counter, i))
+            writer.write(draw(frame, tracks, counter, i, p["line"].get("names")))
     if writer:
         writer.release()
     return events, cum, fps

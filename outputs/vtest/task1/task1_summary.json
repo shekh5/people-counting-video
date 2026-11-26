@@ -1,0 +1,58 @@
+{
+  "video": "../data/vtest/vtest.avi",
+  "frames": 795,
+  "processing_fps": 200.5,
+  "mean_objects_per_frame": 4.98,
+  "params": {
+    "preprocess": {
+      "resize_width": 0,
+      "blur_ksize": 5,
+      "bootstrap_median_frames": 60
+    },
+    "background": {
+      "method": "MOG2",
+      "history": 500,
+      "var_threshold": 25,
+      "dist2_threshold": 400,
+      "detect_shadows": true,
+      "learning_rate": -1,
+      "framediff_threshold": 25
+    },
+    "morphology": {
+      "shadow_threshold": 200,
+      "open_ksize": 3,
+      "open_iter": 1,
+      "close_ksize": 7,
+      "close_iter": 1,
+      "dilate_iter": 0
+    },
+    "detection": {
+      "min_area": 300,
+      "max_area": 60000
+    },
+    "tracking": {
+      "max_dist": 60,
+      "max_missed": 10,
+      "min_hits": 3,
+      "area_split": false
+    },
+    "line": {
+      "p1": [
+        0.4,
+        1.0
+      ],
+      "p2": [
+        0.4,
+        0.0
+      ],
+      "hysteresis_px": 4,
+      "names": {
+        "in": "right",
+        "out": "left"
+      }
+    },
+    "evaluation": {
+      "match_tolerance_frames": 10
+    }
+  }
+}

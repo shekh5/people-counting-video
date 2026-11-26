@@ -40,7 +40,11 @@
       1.0,
       0.5
     ],
-    "hysteresis_px": 4
+    "hysteresis_px": 4,
+    "names": {
+      "in": "down",
+      "out": "up"
+    }
   },
   "evaluation": {
     "match_tolerance_frames": 25
