@@ -166,7 +166,7 @@ def run(video, params, out_dir):
     write_csv(events, os.path.join(out_dir, "pred_events.csv"), ["frame", "time_s", "track_id", "direction", "x", "y"])
     write_csv([dict(frame=f, cum_in=a, cum_out=b) for f, a, b in cum],
               os.path.join(out_dir, "counts_per_frame.csv"), ["frame", "cum_in", "cum_out"])
-    summary = dict(video=video, frames=len(cum), fps=fps,
+    summary = dict(video=os.path.basename(video), frames=len(cum), fps=fps,
                    count_in=cum[-1][1] if cum else 0, count_out=cum[-1][2] if cum else 0,
                    line=p["line"], tracking=p["tracking"])
     save_json(summary, os.path.join(out_dir, "task2_summary.json"))

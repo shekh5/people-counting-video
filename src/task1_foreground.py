@@ -187,7 +187,7 @@ def run(video, params, out_dir, gt_masks=None, n_grids=6, write_video=True):
     if writer:
         writer.release()
 
-    summary = dict(video=video, frames=len(n_dets), processing_fps=round(len(n_dets) / elapsed, 1),
+    summary = dict(video=os.path.basename(video), frames=len(n_dets), processing_fps=round(len(n_dets) / elapsed, 1),
                    mean_objects_per_frame=round(float(np.mean(n_dets)), 2), params=p)
     if gt is not None:
         summary["pixel_metrics_by_stage"] = {s: prf(*acc[s]) for s in STAGES}

@@ -33,6 +33,8 @@ frame → blur → background subtractor → drop shadows → opening → closin
 | line | p1, p2 / hysteresis | (0,0.5)→(1,0.5) / 4 px | horizontal mid-line; dead band stops jitter double-counts |
 | evaluation | match tolerance | 25 frames (1 s) | annotation timing differs from centroid timing |
 
+**Automatic settings for a new video** (`src/auto_params.py`): a first pass of detection + tracking over up to 1200 frames measures the main direction of motion (total horizontal vs vertical track movement), the position that the most tracks cross, and the median blob area. From these it sets the line (perpendicular to the main motion), `min_area` (20 % of the median blob), the tracker step (8 % of the frame size) and the match tolerance (1 s). Measured check: on the synthetic video the automatic settings give the same result as the hand-set ones (17/20, F1 0.919). On vtest it chose a vertical line, as set by hand. Scored with the line at the annotated position (40 %), the automatic settings also give the same result as the hand-set ones (27/30, F1 0.596). It placed the line itself at 50 % width, where 15 of 34 observed tracks cross; that position has no ground truth.
+
 ## 4. Implementation
 - **Task 1** — `ForegroundDetector.process()` in `src/task1_foreground.py` returns every stage (raw, no_shadow, opened, closed, final) and the detections, so each stage can be saved and scored.
 - **Task 2** — `CentroidTracker.update()` matches detections to tracks by greedy nearest distance; `LineCounter.update()` computes each track's signed distance to the line and counts a crossing when its side flips (outside the hysteresis band). Optional `area_split` counts a blob ~2× typical size as 2 people.

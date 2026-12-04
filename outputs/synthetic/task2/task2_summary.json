@@ -1,5 +1,5 @@
 {
-  "video": "../data/synthetic/synthetic.mp4",
+  "video": "synthetic.mp4",
   "frames": 750,
   "fps": 25.0,
   "count_in": 10,

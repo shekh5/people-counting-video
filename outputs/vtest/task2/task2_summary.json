@@ -1,5 +1,5 @@
 {
-  "video": "../data/vtest/vtest.avi",
+  "video": "vtest.avi",
   "frames": 795,
   "fps": 10.0,
   "count_in": 11,

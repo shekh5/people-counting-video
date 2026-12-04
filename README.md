@@ -14,14 +14,25 @@ python3 -m venv .venv
 ```
 
 ## Run
+Works from any folder; video paths can be anywhere.
 ```bash
-./run_all.sh                                   # synthetic test video (known answers)
-./run_all.sh data/vtest/vtest.avi data/vtest/vtest_gt.csv params_vtest.json   # real video
+./run_all.sh                          # synthetic test video (known answers)
+./run_all.sh path/to/any_video.mp4    # any fixed-camera video, settings found automatically
+./run_all.sh data/vtest/vtest.avi     # the real test video (uses saved params_vtest.json)
 ```
-Make the ground truth for a real video (opens a window; `d`=in, `u`=out, `q`=save):
+For a new video, `src/auto_params.py` watches the first 1200 frames and writes `params_<name>.json` plus `params_<name>_preview.png` (the tracks it saw and the line it chose). It decides:
+- **line direction**: across the main direction people move in
+- **line position**: the place the most tracks cross (between 20 % and 80 % of the frame)
+- **min_area**: 20 % of the typical blob size; **tracker step**: 8 % of the frame size
+- **match tolerance**: 1 second of frames (from the video's fps)
+
+Check the preview. To move the line, edit `params_<name>.json` and run again; the saved file is reused. Delete it to detect again.
+
+Ground truth (optional) is read from `<video name>_gt.csv` next to the video. If it exists, the run also measures counting error and compares settings. Make it by hand (opens a window; `d`=in, `u`=out, `z`=undo, **`q`=save**):
 ```bash
-.venv/bin/python src/annotate.py --video data/vtest/vtest.avi --out data/vtest/vtest_gt.csv --params params_vtest.json
+.venv/bin/python src/annotate.py --video path/to/any_video.mp4 --out path/to/any_video_gt.csv --params params_any_video.json
 ```
+A different ground-truth file or settings file can be given as the 2nd and 3rd arguments.
 
 ## Files
 | file | what it does |
@@ -31,6 +42,7 @@ Make the ground truth for a real video (opens a window; `d`=in, `u`=out, `q`=sav
 | `get_data.sh` | downloads the real video (not stored in the repo) |
 | `src/task1_foreground.py` | Task 1: blur → MOG2/KNN/frame-diff → shadow removal → opening → closing → area filter |
 | `src/task2_count.py` | Task 2: centroid tracker + line-crossing counter with hysteresis |
+| `src/auto_params.py` | works out settings (line, min_area, tolerance) from a new video |
 | `src/annotate.py` | manual ground-truth tool |
 | `src/evaluate.py` | count error, event precision/recall/F1, cumulative-count plot |
 | `src/sweep.py` | one-change-at-a-time comparison of settings |
