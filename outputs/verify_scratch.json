@@ -1,0 +1,646 @@
+{
+  "cases": 64,
+  "total_mismatched_pixels": 0,
+  "rows": [
+    {
+      "op": "erode",
+      "element": "ellipse",
+      "ksize": 3,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.15,
+      "ms_per_mask_opencv": 0.038
+    },
+    {
+      "op": "erode",
+      "element": "ellipse",
+      "ksize": 3,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.22,
+      "ms_per_mask_opencv": 0.058
+    },
+    {
+      "op": "erode",
+      "element": "ellipse",
+      "ksize": 5,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.33,
+      "ms_per_mask_opencv": 0.064
+    },
+    {
+      "op": "erode",
+      "element": "ellipse",
+      "ksize": 5,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.61,
+      "ms_per_mask_opencv": 0.124
+    },
+    {
+      "op": "erode",
+      "element": "ellipse",
+      "ksize": 7,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.64,
+      "ms_per_mask_opencv": 0.11
+    },
+    {
+      "op": "erode",
+      "element": "ellipse",
+      "ksize": 7,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 1.27,
+      "ms_per_mask_opencv": 0.213
+    },
+    {
+      "op": "erode",
+      "element": "ellipse",
+      "ksize": 11,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 1.86,
+      "ms_per_mask_opencv": 0.259
+    },
+    {
+      "op": "erode",
+      "element": "ellipse",
+      "ksize": 11,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 3.72,
+      "ms_per_mask_opencv": 0.507
+    },
+    {
+      "op": "erode",
+      "element": "rect",
+      "ksize": 3,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.16,
+      "ms_per_mask_opencv": 0.063
+    },
+    {
+      "op": "erode",
+      "element": "rect",
+      "ksize": 3,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.33,
+      "ms_per_mask_opencv": 0.042
+    },
+    {
+      "op": "erode",
+      "element": "rect",
+      "ksize": 5,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.43,
+      "ms_per_mask_opencv": 0.029
+    },
+    {
+      "op": "erode",
+      "element": "rect",
+      "ksize": 5,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.83,
+      "ms_per_mask_opencv": 0.045
+    },
+    {
+      "op": "erode",
+      "element": "rect",
+      "ksize": 7,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 1.06,
+      "ms_per_mask_opencv": 0.037
+    },
+    {
+      "op": "erode",
+      "element": "rect",
+      "ksize": 7,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 1.86,
+      "ms_per_mask_opencv": 0.059
+    },
+    {
+      "op": "erode",
+      "element": "rect",
+      "ksize": 11,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 2.76,
+      "ms_per_mask_opencv": 0.052
+    },
+    {
+      "op": "erode",
+      "element": "rect",
+      "ksize": 11,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 4.96,
+      "ms_per_mask_opencv": 0.095
+    },
+    {
+      "op": "dilate",
+      "element": "ellipse",
+      "ksize": 3,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.11,
+      "ms_per_mask_opencv": 0.043
+    },
+    {
+      "op": "dilate",
+      "element": "ellipse",
+      "ksize": 3,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.2,
+      "ms_per_mask_opencv": 0.054
+    },
+    {
+      "op": "dilate",
+      "element": "ellipse",
+      "ksize": 5,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.3,
+      "ms_per_mask_opencv": 0.06
+    },
+    {
+      "op": "dilate",
+      "element": "ellipse",
+      "ksize": 5,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.58,
+      "ms_per_mask_opencv": 0.115
+    },
+    {
+      "op": "dilate",
+      "element": "ellipse",
+      "ksize": 7,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.56,
+      "ms_per_mask_opencv": 0.103
+    },
+    {
+      "op": "dilate",
+      "element": "ellipse",
+      "ksize": 7,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 1.11,
+      "ms_per_mask_opencv": 0.203
+    },
+    {
+      "op": "dilate",
+      "element": "ellipse",
+      "ksize": 11,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 1.86,
+      "ms_per_mask_opencv": 0.256
+    },
+    {
+      "op": "dilate",
+      "element": "ellipse",
+      "ksize": 11,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 3.62,
+      "ms_per_mask_opencv": 0.507
+    },
+    {
+      "op": "dilate",
+      "element": "rect",
+      "ksize": 3,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.16,
+      "ms_per_mask_opencv": 0.03
+    },
+    {
+      "op": "dilate",
+      "element": "rect",
+      "ksize": 3,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.32,
+      "ms_per_mask_opencv": 0.03
+    },
+    {
+      "op": "dilate",
+      "element": "rect",
+      "ksize": 5,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.44,
+      "ms_per_mask_opencv": 0.029
+    },
+    {
+      "op": "dilate",
+      "element": "rect",
+      "ksize": 5,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.82,
+      "ms_per_mask_opencv": 0.044
+    },
+    {
+      "op": "dilate",
+      "element": "rect",
+      "ksize": 7,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.95,
+      "ms_per_mask_opencv": 0.037
+    },
+    {
+      "op": "dilate",
+      "element": "rect",
+      "ksize": 7,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 1.87,
+      "ms_per_mask_opencv": 0.06
+    },
+    {
+      "op": "dilate",
+      "element": "rect",
+      "ksize": 11,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 2.54,
+      "ms_per_mask_opencv": 0.054
+    },
+    {
+      "op": "dilate",
+      "element": "rect",
+      "ksize": 11,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 4.97,
+      "ms_per_mask_opencv": 0.095
+    },
+    {
+      "op": "opening",
+      "element": "ellipse",
+      "ksize": 3,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.21,
+      "ms_per_mask_opencv": 0.058
+    },
+    {
+      "op": "opening",
+      "element": "ellipse",
+      "ksize": 3,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.41,
+      "ms_per_mask_opencv": 0.106
+    },
+    {
+      "op": "opening",
+      "element": "ellipse",
+      "ksize": 5,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.58,
+      "ms_per_mask_opencv": 0.117
+    },
+    {
+      "op": "opening",
+      "element": "ellipse",
+      "ksize": 5,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 1.15,
+      "ms_per_mask_opencv": 0.229
+    },
+    {
+      "op": "opening",
+      "element": "ellipse",
+      "ksize": 7,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 1.17,
+      "ms_per_mask_opencv": 0.209
+    },
+    {
+      "op": "opening",
+      "element": "ellipse",
+      "ksize": 7,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 2.19,
+      "ms_per_mask_opencv": 0.403
+    },
+    {
+      "op": "opening",
+      "element": "ellipse",
+      "ksize": 11,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 3.63,
+      "ms_per_mask_opencv": 0.507
+    },
+    {
+      "op": "opening",
+      "element": "ellipse",
+      "ksize": 11,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 7.2,
+      "ms_per_mask_opencv": 1.009
+    },
+    {
+      "op": "opening",
+      "element": "rect",
+      "ksize": 3,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.32,
+      "ms_per_mask_opencv": 0.096
+    },
+    {
+      "op": "opening",
+      "element": "rect",
+      "ksize": 3,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.64,
+      "ms_per_mask_opencv": 0.058
+    },
+    {
+      "op": "opening",
+      "element": "rect",
+      "ksize": 5,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.87,
+      "ms_per_mask_opencv": 0.058
+    },
+    {
+      "op": "opening",
+      "element": "rect",
+      "ksize": 5,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 1.63,
+      "ms_per_mask_opencv": 0.087
+    },
+    {
+      "op": "opening",
+      "element": "rect",
+      "ksize": 7,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 1.85,
+      "ms_per_mask_opencv": 0.072
+    },
+    {
+      "op": "opening",
+      "element": "rect",
+      "ksize": 7,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 3.71,
+      "ms_per_mask_opencv": 0.121
+    },
+    {
+      "op": "opening",
+      "element": "rect",
+      "ksize": 11,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 4.97,
+      "ms_per_mask_opencv": 0.103
+    },
+    {
+      "op": "opening",
+      "element": "rect",
+      "ksize": 11,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 10.32,
+      "ms_per_mask_opencv": 0.189
+    },
+    {
+      "op": "closing",
+      "element": "ellipse",
+      "ksize": 3,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.2,
+      "ms_per_mask_opencv": 0.056
+    },
+    {
+      "op": "closing",
+      "element": "ellipse",
+      "ksize": 3,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.4,
+      "ms_per_mask_opencv": 0.106
+    },
+    {
+      "op": "closing",
+      "element": "ellipse",
+      "ksize": 5,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.58,
+      "ms_per_mask_opencv": 0.116
+    },
+    {
+      "op": "closing",
+      "element": "ellipse",
+      "ksize": 5,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 1.14,
+      "ms_per_mask_opencv": 0.228
+    },
+    {
+      "op": "closing",
+      "element": "ellipse",
+      "ksize": 7,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 1.12,
+      "ms_per_mask_opencv": 0.203
+    },
+    {
+      "op": "closing",
+      "element": "ellipse",
+      "ksize": 7,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 2.16,
+      "ms_per_mask_opencv": 0.402
+    },
+    {
+      "op": "closing",
+      "element": "ellipse",
+      "ksize": 11,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 3.62,
+      "ms_per_mask_opencv": 0.505
+    },
+    {
+      "op": "closing",
+      "element": "ellipse",
+      "ksize": 11,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 7.22,
+      "ms_per_mask_opencv": 1.012
+    },
+    {
+      "op": "closing",
+      "element": "rect",
+      "ksize": 3,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.32,
+      "ms_per_mask_opencv": 0.056
+    },
+    {
+      "op": "closing",
+      "element": "rect",
+      "ksize": 3,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.64,
+      "ms_per_mask_opencv": 0.057
+    },
+    {
+      "op": "closing",
+      "element": "rect",
+      "ksize": 5,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 0.84,
+      "ms_per_mask_opencv": 0.057
+    },
+    {
+      "op": "closing",
+      "element": "rect",
+      "ksize": 5,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 1.62,
+      "ms_per_mask_opencv": 0.086
+    },
+    {
+      "op": "closing",
+      "element": "rect",
+      "ksize": 7,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 1.88,
+      "ms_per_mask_opencv": 0.073
+    },
+    {
+      "op": "closing",
+      "element": "rect",
+      "ksize": 7,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 3.72,
+      "ms_per_mask_opencv": 0.118
+    },
+    {
+      "op": "closing",
+      "element": "rect",
+      "ksize": 11,
+      "iterations": 1,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 5.07,
+      "ms_per_mask_opencv": 0.104
+    },
+    {
+      "op": "closing",
+      "element": "rect",
+      "ksize": 11,
+      "iterations": 2,
+      "masks": 25,
+      "mismatched_pixels": 0,
+      "ms_per_mask_numpy": 10.04,
+      "ms_per_mask_opencv": 0.187
+    }
+  ]
+}

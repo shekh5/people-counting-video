@@ -1,7 +1,7 @@
 {
   "video": "synthetic.mp4",
   "frames": 750,
-  "processing_fps": 440.0,
+  "processing_fps": 445.2,
   "mean_objects_per_frame": 4.31,
   "params": {
     "preprocess": {

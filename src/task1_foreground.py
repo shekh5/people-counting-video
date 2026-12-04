@@ -16,6 +16,7 @@ import time
 import cv2
 import numpy as np
 
+import from_scratch as fs
 from common import (grid, iter_frames, load_params, make_writer, open_video,
                     put_label, resize_frame, save_json)
 
@@ -52,6 +53,9 @@ class ForegroundDetector:
                 detectShadows=bg["detect_shadows"])
         elif bg["method"] == "FRAMEDIFF":
             self.sub = FrameDiff(bg["framediff_threshold"])
+        elif bg["method"] == "GAUSS":     # own implementation, see from_scratch.py
+            self.sub = fs.RunningGaussian(alpha=bg.get("gauss_alpha", 0.01),
+                                          k_sigma=bg.get("gauss_k_sigma", 2.5))
         else:
             raise ValueError(bg["method"])
         self.lr = bg["learning_rate"]
@@ -59,6 +63,13 @@ class ForegroundDetector:
         self.k_open = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (m["open_ksize"],) * 2) if m["open_ksize"] > 1 else None
         self.k_close = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (m["close_ksize"],) * 2) if m["close_ksize"] > 1 else None
         self.k_dil = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+        # "opencv" = cv2.morphologyEx, "numpy" = own code in from_scratch.py (same output)
+        if m.get("impl", "opencv") == "numpy":
+            self.open_fn, self.close_fn, self.dilate_fn = fs.opening, fs.closing, fs.dilate
+        else:
+            self.open_fn = lambda x, k, it: cv2.morphologyEx(x, cv2.MORPH_OPEN, k, iterations=it)
+            self.close_fn = lambda x, k, it: cv2.morphologyEx(x, cv2.MORPH_CLOSE, k, iterations=it)
+            self.dilate_fn = lambda x, k, it: cv2.dilate(x, k, iterations=it)
 
     def _pre(self, frame):
         k = self.p["preprocess"]["blur_ksize"]
@@ -80,12 +91,12 @@ class ForegroundDetector:
         dict(x, y, w, h, cx, cy, area)."""
         m = self.p["morphology"]
         raw = self.sub.apply(self._pre(frame), learningRate=self.lr)
-        # MOG2/KNN mark shadows as 127 and foreground as 255: keep only 255.
+        # MOG2/KNN/GAUSS mark shadows as 127 and foreground as 255: keep only 255.
         _, no_shadow = cv2.threshold(raw, m["shadow_threshold"], 255, cv2.THRESH_BINARY)
-        opened = cv2.morphologyEx(no_shadow, cv2.MORPH_OPEN, self.k_open, iterations=m["open_iter"]) if self.k_open is not None else no_shadow
-        closed = cv2.morphologyEx(opened, cv2.MORPH_CLOSE, self.k_close, iterations=m["close_iter"]) if self.k_close is not None else opened
+        opened = self.open_fn(no_shadow, self.k_open, m["open_iter"]) if self.k_open is not None else no_shadow
+        closed = self.close_fn(opened, self.k_close, m["close_iter"]) if self.k_close is not None else opened
         if m["dilate_iter"] > 0:
-            closed = cv2.dilate(closed, self.k_dil, iterations=m["dilate_iter"])
+            closed = self.dilate_fn(closed, self.k_dil, m["dilate_iter"])
 
         d = self.p["detection"]
         contours, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)

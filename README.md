@@ -34,18 +34,25 @@ Ground truth (optional) is read from `<video name>_gt.csv` next to the video. If
 ```
 A different ground-truth file or settings file can be given as the 2nd and 3rd arguments.
 
+Check the own NumPy morphology against OpenCV (writes `outputs/verify_scratch.json`):
+```bash
+.venv/bin/python src/verify_scratch.py --video data/vtest/vtest.avi
+```
+
 ## Files
 | file | what it does |
 |---|---|
 | `params.json` | every parameter (background model, morphology, area filter, tracker, line) — synthetic video |
 | `params_vtest.json` | same, for the real video: vertical line at 40% width, min_area 300, 1 s match tolerance |
 | `get_data.sh` | downloads the real video (not stored in the repo) |
+| `src/from_scratch.py` | own NumPy morphology + own single-Gaussian background model |
+| `src/verify_scratch.py` | checks own morphology against OpenCV pixel by pixel |
 | `src/task1_foreground.py` | Task 1: blur → MOG2/KNN/frame-diff → shadow removal → opening → closing → area filter |
 | `src/task2_count.py` | Task 2: centroid tracker + line-crossing counter with hysteresis |
 | `src/auto_params.py` | works out settings (line, min_area, tolerance) from a new video |
 | `src/annotate.py` | manual ground-truth tool |
 | `src/evaluate.py` | count error, event precision/recall/F1, cumulative-count plot |
-| `src/sweep.py` | one-change-at-a-time comparison of settings |
+| `src/sweep.py` | one-change-at-a-time comparison of settings, with tuning/test split (choose on first half, report on second) |
 | `src/make_synthetic.py` | synthetic test video with exact ground truth (counts + masks) |
 | `src/common.py` | video I/O, line geometry, labelled image grids |
 

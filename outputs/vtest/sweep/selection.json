@@ -1,0 +1,11 @@
+{
+  "split_frame": 397,
+  "tune_true_crossings": 10,
+  "test_true_crossings": 20,
+  "chosen_on_tune": "no hysteresis",
+  "chosen_tune_f1": 0.5,
+  "baseline_test_f1": 0.706,
+  "baseline_test_count_error": 6,
+  "chosen_test_f1": 0.722,
+  "chosen_test_count_error": 4
+}
