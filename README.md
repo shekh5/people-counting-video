@@ -39,6 +39,13 @@ Check the own NumPy morphology against OpenCV (writes `outputs/verify_scratch.js
 .venv/bin/python src/verify_scratch.py --video data/vtest/vtest.avi
 ```
 
+## Demo
+```bash
+./demo.sh            # ~12 s: Task 1 + Task 2 + evaluation on the real video, opens the outputs
+./demo.sh my.json    # same with edited settings
+```
+Study and Q&A guide for the demonstration: [DEMO_GUIDE.md](DEMO_GUIDE.md).
+
 ## Files
 | file | what it does |
 |---|---|
