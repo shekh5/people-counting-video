@@ -1,5 +1,5 @@
 variant,change,true,predicted,count_error,TP,FP,FN,precision,recall,f1,tune_f1,tune_count_error,test_f1,test_count_error
-baseline (params.json),-,30,27,3,17,10,13,0.63,0.567,0.596,0.435,3,0.706,6
+baseline (settings file),-,30,27,3,17,10,13,0.63,0.567,0.596,0.435,3,0.706,6
 no morphology,"morphology.open_ksize=1, morphology.close_ksize=1, morphology.dilate_iter=0",30,27,3,17,10,13,0.63,0.567,0.596,0.435,3,0.706,6
 opening only,"morphology.close_ksize=1, morphology.dilate_iter=0",30,27,3,17,10,13,0.63,0.567,0.596,0.435,3,0.706,6
 shadows kept,morphology.shadow_threshold=100,30,24,6,13,11,17,0.542,0.433,0.481,0.2,0,0.647,6

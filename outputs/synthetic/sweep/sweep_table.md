@@ -1,6 +1,6 @@
 | variant | change | true | predicted | count_error | TP | FP | FN | precision | recall | f1 | tune_f1 | tune_count_error | test_f1 | test_count_error | pixel_f1_final_mask |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| baseline (params.json) | - | 20 | 17 | 3 | 17 | 0 | 3 | 1.0 | 0.85 | 0.919 | 0.889 | 3 | 1.0 | 0 | 0.9121 |
+| baseline (settings file) | - | 20 | 17 | 3 | 17 | 0 | 3 | 1.0 | 0.85 | 0.919 | 0.889 | 3 | 1.0 | 0 | 0.9121 |
 | no morphology | morphology.open_ksize=1, morphology.close_ksize=1, morphology.dilate_iter=0 | 20 | 19 | 1 | 19 | 0 | 1 | 1.0 | 0.95 | 0.974 | 0.966 | 1 | 1.0 | 0 | 0.9137 |
 | opening only | morphology.close_ksize=1, morphology.dilate_iter=0 | 20 | 19 | 1 | 19 | 0 | 1 | 1.0 | 0.95 | 0.974 | 0.966 | 1 | 1.0 | 0 | 0.9139 |
 | shadows kept | morphology.shadow_threshold=100 | 20 | 16 | 4 | 16 | 0 | 4 | 1.0 | 0.8 | 0.889 | 0.889 | 3 | 0.889 | 1 | 0.7043 |

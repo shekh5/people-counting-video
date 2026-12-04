@@ -32,7 +32,7 @@ from task1_foreground import run as run_task1
 from task2_count import run_counting
 
 VARIANTS = {
-    "baseline (params.json)": {},
+    "baseline (settings file)": {},
     "no morphology": {"morphology.open_ksize": 1, "morphology.close_ksize": 1, "morphology.dilate_iter": 0},
     "opening only": {"morphology.close_ksize": 1, "morphology.dilate_iter": 0},
     "shadows kept": {"morphology.shadow_threshold": 100},

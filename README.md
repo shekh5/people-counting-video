@@ -39,6 +39,11 @@ Check the own NumPy morphology against OpenCV (writes `outputs/verify_scratch.js
 .venv/bin/python src/verify_scratch.py --video data/vtest/vtest.avi
 ```
 
+## Report PDF
+```bash
+.venv/bin/python src/make_report_pdf.py --name "Your Name" --roll "Roll No"   # REPORT.md -> REPORT.pdf with figures
+```
+
 ## Demo
 ```bash
 ./demo.sh            # ~12 s: Task 1 + Task 2 + evaluation on the real video, opens the outputs
