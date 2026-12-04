@@ -1,0 +1,100 @@
+{
+  "in": {
+    "true_count": 13,
+    "predicted_count": 11,
+    "count_error": 2,
+    "count_error_pct": 15.4,
+    "TP": 6,
+    "FP": 5,
+    "FN": 7,
+    "precision": 0.545,
+    "recall": 0.462,
+    "f1": 0.5,
+    "mean_frame_offset": 1.7,
+    "missed_gt_frames": [
+      74,
+      168,
+      337,
+      378,
+      583,
+      724,
+      774
+    ],
+    "false_pred_frames": [
+      7,
+      91,
+      93,
+      442,
+      601
+    ]
+  },
+  "out": {
+    "true_count": 17,
+    "predicted_count": 16,
+    "count_error": 1,
+    "count_error_pct": 5.9,
+    "TP": 11,
+    "FP": 5,
+    "FN": 6,
+    "precision": 0.688,
+    "recall": 0.647,
+    "f1": 0.667,
+    "mean_frame_offset": 2.4,
+    "missed_gt_frames": [
+      291,
+      420,
+      536,
+      757,
+      758,
+      780
+    ],
+    "false_pred_frames": [
+      71,
+      169,
+      189,
+      231,
+      379
+    ]
+  },
+  "all": {
+    "true_count": 30,
+    "predicted_count": 27,
+    "count_error": 3,
+    "count_error_pct": 10.0,
+    "TP": 17,
+    "FP": 10,
+    "FN": 13,
+    "precision": 0.63,
+    "recall": 0.567,
+    "f1": 0.596,
+    "mean_frame_offset": 2.1,
+    "missed_gt_frames": [
+      74,
+      168,
+      291,
+      337,
+      378,
+      420,
+      536,
+      583,
+      724,
+      757,
+      758,
+      774,
+      780
+    ],
+    "false_pred_frames": [
+      7,
+      71,
+      91,
+      93,
+      169,
+      189,
+      231,
+      379,
+      442,
+      601
+    ]
+  },
+  "tolerance_frames": 10
+}

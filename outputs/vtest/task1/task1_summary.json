@@ -1,7 +1,7 @@
 {
   "video": "../data/vtest/vtest.avi",
   "frames": 795,
-  "processing_fps": 200.5,
+  "processing_fps": 233.0,
   "mean_objects_per_frame": 4.98,
   "params": {
     "preprocess": {

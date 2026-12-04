@@ -1,7 +1,7 @@
 # People Counting in Fixed-Camera Video — Report
 
-> Sections marked **[TODO real video]** need numbers from your real video after you annotate it.
-> Synthetic-video results below are measured by running `./run_all.sh`.
+> All numbers below are measured by `./run_all.sh` (synthetic) and
+> `./run_all.sh data/vtest/vtest.avi data/vtest/vtest_gt.csv params_vtest.json` (real video).
 
 ## 1. Problem statement and objectives
 Count people (or vehicles) crossing a virtual line in a fixed-camera video, using classical computer vision (no deep learning).
@@ -12,7 +12,7 @@ Count people (or vehicles) crossing a virtual line in a fixed-camera video, usin
 **Synthetic test video** (`src/make_synthetic.py`): 640×360, 25 fps, 750 frames (30 s), 20 true crossings (11 down/"in", 9 up/"out"), exact per-pixel masks every 5th frame (138 masks). Contains sensor noise, lighting drift, a swaying "tree", cast shadows, two people walking side by side, one person stopping for 6 s, and two people walking parallel to the line (must not count). Used for development and for Task 1 pixel metrics, which a real video cannot give.
 
 **Real video:** `vtest.avi`, OpenCV sample data (github.com/opencv/opencv, `samples/data/vtest.avi`). 768×576, 10 fps, 795 frames (79.5 s). Fixed elevated camera over a footpath crossing a lawn; pedestrians walk mostly left↔right, alone and in pairs; people are present from frame 0 (so the median bootstrap matters). Counting line: vertical at 40 % of the width, left of the lamp post (`params_vtest.json`); "in" = moving right, "out" = moving left.
-Ground truth **[TODO]**: annotate with `src/annotate.py` (key press at the frame each person's body centre crosses the line). State who annotated and how many crossings.
+Ground truth: annotated by hand by the author with `src/annotate.py` (key press at the frame a person's body centre crosses the line), one pass over the whole video. **30 crossings: 13 in (right), 17 out (left)**, frames 74–780 (`data/vtest/vtest_gt.csv`). Single annotator, so annotation errors are possible (see §6).
 
 **Preprocessing:** optional resize (`resize_width`), 5×5 Gaussian blur (suppresses sensor noise), and a *median bootstrap*: the pixel-wise median of 60 frames spread across the video is fed to the background model first, so people present at frame 0 do not become "ghosts".
 
@@ -74,10 +74,31 @@ All errors are under-counts; no false counts. Figure: `outputs/synthetic/eval/cu
 
 Full table: `outputs/synthetic/sweep/sweep_table.md`. Caution: these settings were compared on the same video they are scored on, so the best one is optimistic; confirm on the real video.
 
-### Real video (vtest.avi) — before ground truth
-Measured: the pipeline counts **11 in (right) and 16 out (left)**, runs at ~219 frames/s on a laptop, and finds 5.0 blobs per frame on average. Stage grids: `outputs/vtest/task1/stages_frame*.png` (shadow removal clearly visible in panel b→c). Counting video: `outputs/vtest/task2/task2_counting.mp4`.
-Whether 27 is right is **not known yet** — it needs the manual ground truth.
-**[TODO]** after annotating, run `./run_all.sh data/vtest/vtest.avi data/vtest/vtest_gt.csv params_vtest.json` and paste `outputs/vtest/eval/evaluation_table.md` and `outputs/vtest/sweep/sweep_table.md` here.
+### Real video (vtest.avi) — counting vs manual ground truth (1 s match tolerance)
+| direction | true | predicted | count error | TP | FP | FN | precision | recall | F1 |
+|---|---|---|---|---|---|---|---|---|---|
+| in (right) | 13 | 11 | 2 (15.4%) | 6 | 5 | 7 | 0.55 | 0.46 | 0.50 |
+| out (left) | 17 | 16 | 1 (5.9%) | 11 | 5 | 6 | 0.69 | 0.65 | 0.67 |
+| all | 30 | 27 | 3 (10.0%) | 17 | 10 | 13 | 0.63 | 0.57 | 0.60 |
+
+**The total count is close (10 % error) but only 17 of 30 crossings are matched one-to-one.** Misses and false counts partly cancel, which is why event matching is reported and not only the total. Ignoring direction raises F1 to 0.70 (20 matched): 3 crossings (frames 74, 168, 378) were detected at the right time but with the opposite direction. Matched events are on average 2.1 frames (0.2 s) from the annotation. Processing speed ≈ 220 frames/s. Figures: `outputs/vtest/eval/cumulative_counts.png`, `outputs/vtest/task1/stages_frame*.png`, video `outputs/vtest/task2/task2_counting.mp4`.
+
+### Real video — comparisons (one change at a time)
+| variant | predicted | count error | TP | FP | FN | F1 |
+|---|---|---|---|---|---|---|
+| baseline (`params_vtest.json`) | 27 | 3 | 17 | 10 | 13 | 0.596 |
+| no morphology / opening only | 27 | 3 | 17 | 10 | 13 | 0.596 |
+| shadows kept | 24 | 6 | 13 | 11 | 17 | 0.481 |
+| big closing (11×2 + dilate) | 28 | 2 | 16 | 12 | 14 | 0.552 |
+| KNN subtractor | 26 | 4 | 17 | 9 | 13 | 0.607 |
+| frame differencing | 26 | 4 | 16 | 10 | 14 | 0.571 |
+| no median bootstrap | 23 | 7 | 15 | 8 | 15 | 0.566 |
+| min_area 1500 | 11 | 19 | 7 | 4 | 23 | 0.341 |
+| no hysteresis | 30 | 0 | 19 | 11 | 11 | 0.633 |
+| tracker max_dist 25 | 24 | 6 | 14 | 10 | 16 | 0.519 |
+| + split merged blobs by area | 42 | 12 | 19 | 23 | 11 | 0.528 |
+
+Wider dead bands were also tried (8, 12, 16, 24 px): F1 fell to 0.58, 0.58, 0.55, 0.49. What carries over from the synthetic video: shadow removal and the median bootstrap clearly help; a large closing kernel and a too-large area threshold hurt. What does not: splitting blobs by area helped on synthetic data but over-counts here (42 vs 30), because real people's blob sizes vary with distance from the camera. "No hysteresis" gets the exact total (30) but still only 19/30 matched, so its zero count error is partly luck. All variants are scored on the same video, so none was adopted as the new default.
 
 ## 6. Failure cases, limitations, improvements
 Observed on the synthetic video (frames from `task2_counting.mp4`):
@@ -89,10 +110,14 @@ Observed on the synthetic video (frames from `task2_counting.mp4`):
 - Limitations: nearest-centroid tracking swaps IDs in crowds; one line gives no information about occlusion; parameters depend on camera height and resolution.
 - Improvements: Kalman filter + Hungarian matching; counting zone instead of a line; watershed or distance-transform splitting of merged blobs; a learned person detector (e.g. HOG+SVM or a CNN) for crowded scenes.
 
-Seen on the real video (from `task2_counting.mp4`, to be confirmed against ground truth): pairs walking together form one box (e.g. frame 100, track #8; frame 500, track #32); a person crossing in front of the lamp post can split into two blobs. **[TODO]** add confirmed cases with frame numbers.
+Seen on the real video (checked against the ground truth and the counting video):
+- **Track lingering on the line:** track #11 flips side 5 times (frames 71, 91, 92, 93, 169) while hovering at the line near the traffic cone; this produces false counts and the wrong direction at frame 74 (the person is clearly moving right; the tool said left). A wider dead band did not fix it (see above).
+- **Merged pairs:** people walking together form one box (e.g. frame 100, track #8; frame 500, track #32) → one crossing counted for two people. Missed crossings cluster where several people cross close together (frames 724, 757–780).
+- **Direction disagreements** at frames 168 and 378 were not resolved by inspection; either the tracker or the annotation may be wrong. A second annotator would settle it.
+- Far-away people near the top of the path are small, so the area filter and closing kernel cannot suit near and far people at once.
 
 ## 7. Conclusion and references
-**[TODO]** 3–4 sentences: final count error and F1 on the real video, the main failure mode, the most useful improvement.
+Background subtraction (MOG2) with shadow removal and light morphology separates pedestrians well in a fixed-camera scene: on a synthetic video with exact masks it reaches pixel F1 0.91, and shadow removal alone adds +0.21. Counting by line crossing gets the total within 10 % on the real video (27 vs 30 hand-annotated crossings), but only 57 % of individual crossings are matched in time and direction (F1 0.60), because misses and false counts cancel out. The main failure modes are merged blobs for people walking together and tracks that hover on the line. The most useful next steps are a better tracker (Kalman filter + Hungarian matching), a counting zone instead of a single line, and a person detector for groups.
 
 References:
 1. Z. Zivkovic, "Improved adaptive Gaussian mixture model for background subtraction," ICPR 2004. (MOG2)
